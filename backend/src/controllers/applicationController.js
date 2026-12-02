@@ -133,3 +133,24 @@ exports.remove = (req, res) => {
 
   res.status(204).send();
 };
+// GET /api/applications/stats
+exports.stats = (req, res) => {
+    const rows = db
+      .prepare(
+        `SELECT status, COUNT(*) AS count
+         FROM applications
+         WHERE user_id = ?
+         GROUP BY status`
+      )
+      .all(req.user.id);
+  
+    const byStatus = { applied: 0, interview: 0, offer: 0, rejected: 0 };
+    let total = 0;
+  
+    for (const row of rows) {
+      byStatus[row.status] = row.count;
+      total += row.count;
+    }
+  
+    res.json({ total, byStatus });
+  };

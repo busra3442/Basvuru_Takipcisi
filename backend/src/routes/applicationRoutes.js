@@ -5,13 +5,15 @@ const {
   create,
   update,
   remove,
+  stats,
 } = require('../controllers/applicationController');
 const auth = require('../middleware/auth');
 
 const router = express.Router();
 
-router.use(auth); // bu dosyadaki tüm endpoint'ler giriş gerektirir
+router.use(auth);
 
+router.get('/stats', stats); // /:id'den ÖNCE olmalı
 router.get('/', list);
 router.get('/:id', getOne);
 router.post('/', create);
