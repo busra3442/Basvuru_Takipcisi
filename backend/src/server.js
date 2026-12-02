@@ -4,6 +4,7 @@ const cors = require('cors');
 require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
+const applicationRoutes = require('./routes/applicationRoutes');
 
 const app = express();
 
@@ -15,6 +16,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/applications', applicationRoutes);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
